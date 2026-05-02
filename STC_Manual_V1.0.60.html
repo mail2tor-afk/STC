@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STC Smart Thermal Control — คู่มือการใช้งาน V1.0.60</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root {
+    --bg:          #141F16;
+    --bg2:         #1B2B1E;
+    --card:        #223327;
+    --card2:       #1E2D22;
+    --border:      #2E4A34;
+    --border2:     #3A5C41;
+    --green:       #2ECC71;
+    --green2:      #27AE60;
+    --green3:      #1E8449;
+    --green-dim:   #1A5C34;
+    --text:        #D4EDD8;
+    --text2:       #8FB897;
+    --text3:       #5A7B5F;
+    --amber:       #E67E22;
+    --amber2:      #F39C12;
+    --red:         #C0392B;
+    --white:       #ECF5EC;
+    --tag-bg:      #1D3B24;
+    --radius:      10px;
+    --radius-sm:   6px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Sarabun', 'Tahoma', 'Cordia New', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.75;
+    font-size: 15px;
+  }
+
+  .page-wrap {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 0 24px 80px;
+  }
+
+  /* ─── Cover ─── */
+  .cover {
+    background: linear-gradient(160deg, #0F1C11 0%, #1B3021 40%, #0D1F13 100%);
+    border-bottom: 2px solid var(--border2);
+    padding: 60px 32px 52px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 30%, rgba(46,204,113,0.07) 0%, transparent 70%);
+  }
+  .cover-stc {
+    font-family: 'Space Grotesk', 'Sarabun', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: var(--green);
+    text-shadow: 0 0 40px rgba(46,204,113,0.4);
+    margin-bottom: 4px;
+    position: relative;
+  }
+  .cover-stc span { color: var(--white); }
+  .cover-subtitle {
+    font-size: 17px;
+    color: var(--text2);
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .cover-divider {
+    width: 80px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--green), transparent);
+    margin: 0 auto 28px;
+    position: relative;
+  }
+  .cover-info {
+    display: flex;
+    justify-content: center;
+    gap: 32px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+  .cover-badge {
+    background: var(--card);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 13px;
+    color: var(--text2);
+  }
+  .cover-badge b { color: var(--green); }
+
+  /* ─── TOC ─── */
+  .toc {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 32px 0;
+    padding: 24px 28px;
+  }
+  .toc h2 {
+    color: var(--green);
+    font-size: 14px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+  .toc-list {
+    list-style: none;
+    columns: 2;
+    column-gap: 24px;
+  }
+  .toc-list li {
+    padding: 5px 0;
+    font-size: 14px;
+    color: var(--text2);
+    break-inside: avoid;
+  }
+  .toc-list li a {
+    color: var(--text2);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: color 0.2s;
+  }
+  .toc-list li a:hover { color: var(--green); }
+  .toc-num {
+    background: var(--green-dim);
+    color: var(--green);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  /* ─── Sections ─── */
+  .section {
+    margin: 40px 0;
+    scroll-margin-top: 24px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    background: var(--green);
+    color: #0A1A0C;
+    font-weight: 700;
+    font-size: 12px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--white);
+  }
+  .section-title small {
+    font-size: 13px;
+    color: var(--text3);
+    font-weight: 400;
+    margin-left: 8px;
+    letter-spacing: 1px;
+  }
+
+  /* ─── Cards ─── */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 16px;
+  }
+  .card-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--green);
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .card-title .icon {
+    width: 28px;
+    height: 28px;
+    background: var(--green-dim);
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+  .card p { color: var(--text2); font-size: 14.5px; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card strong { color: var(--text); }
+
+  /* ─── Mode Cards (Rich) ─── */
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .mode-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .mode-card-head {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .mode-card-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .mode-card.basic   .mode-card-icon { background: rgba(232,184,75,0.12); }
+  .mode-card.manual  .mode-card-icon { background: rgba(93,138,168,0.12); }
+  .mode-card.preset  .mode-card-icon { background: rgba(243,156,18,0.12); }
+  .mode-card.auto    .mode-card-icon { background: rgba(46,204,113,0.10); }
+  .mode-card-meta { flex: 1; }
+  .mode-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .mode-card.basic   .mode-label { color: #E8B84B; }
+  .mode-card.manual  .mode-label { color: #5D8AA8; }
+  .mode-card.preset  .mode-label { color: var(--amber2); }
+  .mode-card.auto    .mode-label { color: var(--green); }
+  .mode-name {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 4px;
+  }
+  .mode-tagline { font-size: 13px; color: var(--text3); }
+
+  .mode-card-body {
+    padding: 14px 20px;
+    flex: 1;
+  }
+  .mode-desc {
+    font-size: 13.5px;
+    color: var(--text2);
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  /* Step list inside mode card */
+  .mode-steps { list-style: none; counter-reset: mstep; }
+  .mode-steps li {
+    counter-increment: mstep;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+  .mode-steps li:last-child { border-bottom: none; }
+  .mode-steps li::before {
+    content: counter(mstep);
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .mode-card.basic  .mode-steps li::before { background: rgba(232,184,75,0.15); color: #E8B84B; }
+  .mode-card.manual .mode-steps li::before { background: rgba(93,138,168,0.15); color: #7EB8D4; }
+  .mode-card.preset .mode-steps li::before { background: rgba(243,156,18,0.15); color: var(--amber2); }
+  .mode-card.auto   .mode-steps li::before { background: rgba(46,204,113,0.12); color: var(--green); }
+  .mode-steps li strong { color: var(--white); }
+
+  .mode-spec-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .mode-spec-chip {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-family: 'Space Grotesk', monospace;
+    font-weight: 500;
+  }
+  .mode-card.basic  .mode-spec-chip { background: rgba(232,184,75,0.10); color: #E8B84B; border: 1px solid rgba(232,184,75,0.2); }
+  .mode-card.manual .mode-spec-chip { background: rgba(93,138,168,0.10); color: #7EB8D4; border: 1px solid rgba(93,138,168,0.2); }
+  .mode-card.preset .mode-spec-chip { background: rgba(243,156,18,0.10); color: var(--amber2); border: 1px solid rgba(243,156,18,0.2); }
+  .mode-card.auto   .mode-spec-chip { background: rgba(46,204,113,0.08); color: var(--green); border: 1px solid rgba(46,204,113,0.2); }
+
+  /* ─── Settings Table ─── */
+  .settings-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 4px 0 16px;
+  }
+  .settings-table th {
+    background: var(--card2);
+    color: var(--text3);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .settings-table td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text2);
+    vertical-align: top;
+  }
+  .settings-table tr:last-child td { border-bottom: none; }
+  .settings-table tr:hover td { background: rgba(46,204,113,0.03); }
+  .settings-table td:first-child {
+    color: var(--white);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .tag {
+    display: inline-block;
+    background: var(--tag-bg);
+    color: var(--green2);
+    border: 1px solid var(--green-dim);
+    border-radius: 4px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-family: monospace;
+    white-space: nowrap;
+    margin: 1px;
+  }
+  .tag.amber { color: var(--amber2); border-color: #4A3000; background: #2A1E00; }
+  .tag.blue  { color: #7EB8D4; border-color: #1A3A4A; background: #0F2530; }
+  .tag.red   { color: #e74c3c; border-color: #5C1A1A; background: #2A0A0A; }
+
+  /* ─── Highlight / Tip Boxes ─── */
+  .box {
+    border-radius: var(--radius);
+    padding: 16px 20px;
+    margin-bottom: 16px;
+    border-left: 4px solid;
+  }
+  .box.tip   { background: rgba(46,204,113,0.07); border-color: var(--green2); }
+  .box.warn  { background: rgba(230,126,34,0.08); border-color: var(--amber); }
+  .box.info  { background: rgba(93,138,168,0.08); border-color: #5D8AA8; }
+  .box-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .box.tip  .box-label { color: var(--green); }
+  .box.warn .box-label { color: var(--amber2); }
+  .box.info .box-label { color: #7EB8D4; }
+  .box p { font-size: 14px; color: var(--text2); }
+  .box p b { color: var(--white); }
+
+  /* ─── Usage Guide ─── */
+  .usage-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+  }
+  .usage-card {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .usage-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green3), var(--green));
+  }
+  .usage-card-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 12px;
+    line-height: 1.4;
+  }
+  .usage-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+  }
+  .usage-row:last-child { border-bottom: none; }
+  .usage-key { color: var(--text3); }
+  .usage-val { color: var(--green); font-weight: 600; font-family: monospace; font-size: 14px; }
+  .usage-val.amber { color: var(--amber2); }
+  .usage-val.white { color: var(--white); }
+
+  /* ─── Encoder / Nav diagram ─── */
+  .nav-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .nav-box {
+    background: var(--bg2);
+    border: 1px solid var(--border2);
+    border-radius: var(--radius-sm);
+    padding: 14px 10px;
+    text-align: center;
+  }
+  .nav-icon { font-size: 24px; margin-bottom: 6px; }
+  .nav-name { font-size: 13px; font-weight: 700; color: var(--green); }
+  .nav-role { font-size: 12px; color: var(--text3); margin-top: 3px; line-height: 1.4; }
+
+  .action-table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  .action-table th {
+    background: rgba(46,204,113,0.06);
+    color: var(--text3);
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+  }
+  .action-table td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text2);
+    vertical-align: top;
+  }
+  .action-table tr:last-child td { border-bottom: none; }
+  .action-table td:first-child { color: var(--white); white-space: nowrap; }
+  .action-table td:nth-child(2) { color: var(--green2); font-weight: 500; white-space: nowrap; }
+
+  /* ─── Taskbar icons legend ─── */
+  .icon-legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 10px;
+    margin-top: 12px;
+  }
+  .icon-item {
+    background: var(--card2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 13.5px;
+  }
+  .icon-sym {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--green);
+    font-family: monospace;
+    min-width: 36px;
+    text-align: center;
+  }
+  .icon-sym.amber { color: var(--amber2); }
+  .icon-sym.cyan  { color: #5DADE2; }
+  .icon-sym.red   { color: var(--red); }
+  .icon-desc { color: var(--text2); line-height: 1.4; }
+
+  /* ─── Tune steps ─── */
+  .tune-steps { counter-reset: tune-step; }
+  .tune-step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+    color: var(--text2);
+  }
+  .tune-step:last-child { border-bottom: none; }
+  .tune-step-num {
+    flex-shrink: 0;
+    width: 28px;
+    height: 28px;
+    background: var(--green-dim);
+    color: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+  }
+  .tune-step-body strong { color: var(--white); display: block; margin-bottom: 3px; }
+
+  /* ─── Footer ─── */
+  .footer {
+    margin-top: 60px;
+    padding: 20px 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--text3);
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .footer .brand { color: var(--green2); font-weight: 600; }
+
+  @media (max-width: 600px) {
+    .mode-grid { grid-template-columns: 1fr; }
+    .nav-grid  { grid-template-columns: repeat(2, 1fr); }
+    .toc-list  { columns: 1; }
+  }
+  @media print {
+    body { background: #fff; color: #111; }
+    .cover { background: #f0f8f0; border-bottom: 2px solid #2ECC71; }
+    .cover-stc { color: #1B7A45; text-shadow: none; }
+    .card, .mode-card, .usage-card, .toc { background: #f8faf8; border-color: #ccc; }
+    a { color: inherit; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ COVER ═══════ -->
+<div class="cover">
+  <div class="cover-stc">S<span>T</span>C</div>
+  <div class="cover-subtitle">Smart &nbsp;·&nbsp; Thermal &nbsp;·&nbsp; Control</div>
+  <div class="cover-divider"></div>
+  <div class="cover-info">
+    <span class="cover-badge">Firmware <b>V1.0.60</b></span>
+    <span class="cover-badge">ESP32-S3 <b>N8R8</b></span>
+    <span class="cover-badge">คู่มือการใช้งาน <b>TH</b></span>
+    <span class="cover-badge">Patent Pending</span>
+  </div>
+</div>
+
+<div class="page-wrap">
+
+  <!-- TOC -->
+  <div class="toc">
+    <h2>สารบัญ <span style="font-size:10px;font-weight:400;letter-spacing:1px;color:var(--text3);text-transform:none;vertical-align:middle;">— Quick Link Shortcuts</span></h2>
+    <ul class="toc-list">
+      <li><a href="#s1"><span class="toc-num">1</span>ภาพรวมอุปกรณ์</a></li>
+      <li><a href="#s2"><span class="toc-num">2</span>วิธีการใช้ปุ่มควบคุม</a></li>
+      <li><a href="#s3"><span class="toc-num">3</span>โหมดการทำงาน</a></li>
+      <li><a href="#s4"><span class="toc-num">4</span>แถบสถานะ Taskbar</a></li>
+      <li><a href="#s5"><span class="toc-num">5</span>การตั้งค่า</a></li>
+      <li><a href="#s6"><span class="toc-num">6</span>Thermal Tune (PID Auto)</a></li>
+      <li><a href="#s7"><span class="toc-num">7</span>แนวทางการใช้งาน</a></li>
+      <li><a href="#s8"><span class="toc-num">8</span>สัญญาณเตือนและระบบความปลอดภัย</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══ 1. OVERVIEW ═══ -->
+  <div class="section" id="s1">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">ภาพรวมอุปกรณ์ <small>OVERVIEW</small></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🌡</span> Smart Thermal Control</div>
+      <p>STC คืออุปกรณ์ควบคุมอุณหภูมิอัจฉริยะสำหรับ <strong>Vaporizer และอุปกรณ์ความร้อนแบบ Professional</strong>
+      ทำงานด้วยระบบ PID อัตโนมัติ พร้อมระบบ Dual-Precision Sensor สองชุด — Thermocouple วัดความร้อน Heater โดยตรง
+      และ IR Sensor วัดอุณหภูมิพื้นผิวแบบไม่สัมผัสสำหรับโหมด Auto IR</p>
+    </div>
+
+    <table class="settings-table" style="border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+      <thead>
+        <tr><th>รายการ</th><th>ข้อมูล</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Microcontroller</td><td>ESP32-S3-WROOM-1 N8R8 Dual-Core @ 240MHz (Flash 8MB / PSRAM 8MB)</td></tr>
+        <tr><td>Primary Sensor</td><td>MAX31855 Cold-Junction Compensated — K-Type Thermocouple (Heater Coil)</td></tr>
+        <tr><td>Secondary Sensor</td><td>MLX90614 IR Non-contact Thermometer (Auto IR Mode)</td></tr>
+        <tr><td>Power Input</td><td>Universal AC 110V – 250V</td></tr>
+        <tr><td>Connectivity</td><td>Neutrik XLR 5-Pin Gold-Plated / Swiss Made</td></tr>
+        <tr><td>Power Switching</td><td>Industrial SSR (Solid State Relay) 25A – 40A</td></tr>
+        <tr><td>Display</td><td>2.4" ILI9341 TFT 320×240 px (Landscape)</td></tr>
+        <tr><td>Thermal Limit</td><td>400°C / 750°F</td></tr>
+        <tr><td>Enclosure</td><td>High-Heat Resistance Matte PETG (3D-Printed First Edition)</td></tr>
+        <tr><td>Firmware</td><td>V1.0.60</td></tr>
+      </tbody>
+    </table>
+
+    <div class="card" style="background:var(--card2); border-top: 3px solid var(--green3);">
+      <div class="card-title"><span class="icon">🎯</span> Dual-Precision Sensor System</div>
+      <p style="margin-bottom:12px;">STC ใช้ Sensor สองชุดทำงานควบคู่กันเพื่อความแม่นยำสูงสุด:</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--amber2); text-transform:uppercase; margin-bottom:6px;">Primary · MAX31855</div>
+          <div style="font-size:13.5px; color:var(--text2); line-height:1.6;">วัดอุณหภูมิ <strong style="color:var(--white)">Heater Coil โดยตรง</strong> ผ่าน K-Type Thermocouple พร้อม Cold-Junction Compensation — ใช้ใน <em>ทุกโหมด</em></div>
+        </div>
+        <div style="background:var(--card); border:1px solid var(--border); border-radius:var(--radius-sm); padding:14px;">
+          <div style="font-size:11px; font-weight:700; letter-spacing:1.5px; color:var(--green); text-transform:uppercase; margin-bottom:6px;">Secondary · MLX90614</div>
+          <div style="font-size:13.5px; color:var(--text2); line-height:1.6;">วัดอุณหภูมิ <strong style="color:var(--white)">พื้นผิววัสดุแบบไม่สัมผัส</strong> ด้วยอินฟราเรด — ใช้เฉพาะ <em>Auto IR Mode</em></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box info">
+      <div class="box-label">Basic Mode vs Advance Mode</div>
+      <p>อุปกรณ์มีสองระดับการใช้งาน: <b>Basic Mode</b> เหมาะสำหรับผู้เริ่มต้น — เลือก LOW / MEDIUM / HIGH แล้วกด START ได้เลย
+      <b>Advance Mode</b> เปิดใช้งาน Manual, Preset, และ Auto IR พร้อมตั้งค่าอุณหภูมิเองได้ทุกอย่าง
+      สลับได้ที่ Settings → Advance Mode</p>
+    </div>
+  </div>
+
+  <!-- ═══ 2. NAVIGATION ═══ -->
+  <div class="section" id="s2">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">วิธีการใช้ปุ่มควบคุม <small>CONTROLS</small></div>
+    </div>
+
+    <div class="box info" style="margin-bottom:20px;">
+      <div class="box-label">ระบบควบคุม</div>
+      <p>STC มี <b>Rotary Encoder</b> สำหรับเลื่อน/ปรับค่า และ <b>Physical Button 3 ปุ่ม</b> สำหรับ Start/Stop, เปลี่ยนโหมด และเข้า Settings — ควบคุมได้ทุกฟังก์ชันด้วยมือเดียว</p>
+    </div>
+
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:var(--radius);padding:20px;margin-bottom:16px;">
+
+      <!-- 4-box control grid -->
+      <div style="display:grid; grid-template-columns: repeat(2,1fr); gap:12px; margin-bottom:20px;">
+        <div class="nav-box" style="display:flex; align-items:flex-start; gap:12px; text-align:left; padding:14px 16px;">
+          <div style="font-size:26px; flex-shrink:0; margin-top:2px;">↻</div>
+          <div>
+            <div class="nav-name">Rotary Encoder (หมุน)</div>
+            <div class="nav-role" style="margin-top:4px;">เลื่อนรายการ · ปรับค่าอุณหภูมิ · เปลี่ยน Preset<br>ปรับ Target แบบ Real-time ขณะทำงาน</div>
+          </div>
+        </div>
+        <div class="nav-box" style="display:flex; align-items:flex-start; gap:12px; text-align:left; padding:14px 16px; border-top:3px solid rgba(46,204,113,0.4);">
+          <div style="font-size:26px; flex-shrink:0; margin-top:2px;">▶⏹</div>
+          <div>
+            <div class="nav-name" style="color:var(--green);">ปุ่ม 1 — Start / Stop</div>
+            <div class="nav-role" style="margin-top:4px;"><span style="color:var(--green2);font-weight:600;">กด 1 ครั้ง</span> = START Heater ทันที<br><span style="color:var(--red);font-weight:600;">กด 1 ครั้ง (ขณะทำงาน)</span> = STOP Heater</div>
+          </div>
+        </div>
+        <div class="nav-box" style="display:flex; align-items:flex-start; gap:12px; text-align:left; padding:14px 16px; border-top:3px solid rgba(243,156,18,0.4);">
+          <div style="font-size:26px; flex-shrink:0; margin-top:2px;">⊞</div>
+          <div>
+            <div class="nav-name" style="color:var(--amber2);">ปุ่ม 2 — เปลี่ยนโหมด</div>
+            <div class="nav-role" style="margin-top:4px;">กด 1 ครั้ง = สลับระหว่างโหมด<br>Basic → Manual → Preset → Auto IR</div>
+          </div>
+        </div>
+        <div class="nav-box" style="display:flex; align-items:flex-start; gap:12px; text-align:left; padding:14px 16px; border-top:3px solid rgba(93,138,168,0.4);">
+          <div style="font-size:26px; flex-shrink:0; margin-top:2px;">⚙</div>
+          <div>
+            <div class="nav-name" style="color:#7EB8D4;">ปุ่ม 3 — Settings</div>
+            <div class="nav-role" style="margin-top:4px;"><span style="color:#7EB8D4;font-weight:600;">กด 1 ครั้ง</span> = เปิดเมนู Settings<br><span style="font-weight:600;">กดค้าง</span> = ออกจาก Settings / ยกเลิก</div>
+          </div>
+        </div>
+      </div>
+
+      <table class="action-table">
+        <thead>
+          <tr><th>การกระทำ</th><th>ปุ่ม / วิธี</th><th>ผลลัพธ์</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>เลือก Level / Preset</td><td>หมุน Encoder</td><td>เลื่อนไปยัง LOW / MED / HIGH หรือ Preset 1–4</td></tr>
+          <tr><td>START Heater</td><td>ปุ่ม Start</td><td>Heater เริ่มทำงานทันที</td></tr>
+          <tr><td>STOP Heater</td><td>ปุ่ม Stop (ขณะทำงาน)</td><td>Heater หยุด กลับหน้าเลือกโหมด</td></tr>
+          <tr><td>เปลี่ยนโหมด</td><td>ปุ่มเปลี่ยนโหมด</td><td>วนสลับ Basic / Manual / Preset / Auto IR</td></tr>
+          <tr><td>ปรับ Target Temp (Manual)</td><td>หมุน Encoder ขณะทำงาน</td><td>เปลี่ยนค่า Target แบบ Real-time</td></tr>
+          <tr><td>Quick Edit Preset</td><td>กดค้างปุ่ม Start ที่หน้า Preset</td><td>เข้าหน้าแก้ไขอุณหภูมิ Preset</td></tr>
+          <tr><td>เปิด Settings</td><td>ปุ่ม Settings</td><td>เมนู Settings Page 1</td></tr>
+          <tr><td>Wake จาก Auto Sleep</td><td>หมุน Encoder หรือกดปุ่มใดก็ได้</td><td>หน้าจอสว่าง กลับสู่โหมดเดิม</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 3. MODES ═══ -->
+  <div class="section" id="s3">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">โหมดการทำงาน <small>OPERATING MODES</small></div>
+    </div>
+
+    <div class="box tip" style="margin-bottom:20px;">
+      <div class="box-label">การจำโหมดล่าสุด</div>
+      <p>อุปกรณ์จะ <b>บูตกลับสู่โหมดที่ใช้งานล่าสุดโดยอัตโนมัติ</b> ไม่ต้องเลือกใหม่ทุกครั้ง</p>
+    </div>
+
+    <div class="mode-grid">
+
+      <!-- BASIC MODE -->
+      <div class="mode-card basic">
+        <div class="mode-card-head">
+          <div class="mode-card-icon">🔥</div>
+          <div class="mode-card-meta">
+            <div class="mode-label">Basic · Default Mode</div>
+            <div class="mode-name">Basic Mode</div>
+            <div class="mode-tagline">เริ่มต้นง่าย — เลือก Level แล้วกด Start</div>
+          </div>
+        </div>
+        <div class="mode-card-body">
+          <div class="mode-desc">เลือกระดับความร้อนจาก 3 ระดับที่ตั้งค่าไว้ล่วงหน้า ระบบ PID ควบคุมอุณหภูมิอัตโนมัติ ไม่ต้องตั้งค่าอะไรเพิ่มเติม</div>
+          <ul class="mode-steps">
+            <li>เปิดเครื่อง — อุปกรณ์แสดงหน้า Basic โดยอัตโนมัติ</li>
+            <li>หมุน Encoder เลือก <strong>LOW / MEDIUM / HIGH</strong></li>
+            <li>กด <strong>ปุ่ม Start</strong> 1 ครั้ง — Heater เริ่มทำงานทันที</li>
+            <li>รอ Beep + ไฟสีเขียว — แสดงว่า <strong>READY</strong> (ถึงอุณหภูมิเป้าหมาย)</li>
+            <li>กดปุ่ม <strong>Stop</strong> เพื่อหยุด Heater และกลับหน้าเลือก Level</li>
+          </ul>
+          <div class="mode-spec-row">
+            <span class="mode-spec-chip">PID Auto</span>
+            <span class="mode-spec-chip">ไม่ต้องตั้งค่า</span>
+            <span class="mode-spec-chip">3 Level พร้อมใช้</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- MANUAL MODE -->
+      <div class="mode-card manual">
+        <div class="mode-card-head">
+          <div class="mode-card-icon">🎛</div>
+          <div class="mode-card-meta">
+            <div class="mode-label">Advance Mode Required</div>
+            <div class="mode-name">Manual Mode</div>
+            <div class="mode-tagline">ตั้งอุณหภูมิเองแบบ Real-time</div>
+          </div>
+        </div>
+        <div class="mode-card-body">
+          <div class="mode-desc">ควบคุม Target Temperature แบบ Free-form ด้วย Encoder ปรับค่าได้ขณะทำงาน เหมาะสำหรับการทดลองและงานที่ต้องการความยืดหยุ่นสูง</div>
+          <ul class="mode-steps">
+            <li>เปิด Advance Mode ที่ Settings Page 1 ก่อน</li>
+            <li>กด <strong>ปุ่มเปลี่ยนโหมด</strong> จนแสดง <strong>Manual</strong></li>
+            <li>หมุน Encoder เพื่อตั้ง Target Temperature เริ่มต้น</li>
+            <li>กด <strong>ปุ่ม Start</strong> 1 ครั้ง — Heater เริ่มทำงานทันที</li>
+            <li>ขณะทำงาน <strong>หมุน Encoder</strong> ได้เลยเพื่อเปลี่ยน Target แบบ Real-time</li>
+            <li>กดปุ่ม <strong>Stop</strong> เพื่อหยุด Heater และกลับเมนูหลัก</li>
+          </ul>
+          <div class="mode-spec-row">
+            <span class="mode-spec-chip">Advance Mode</span>
+            <span class="mode-spec-chip">Real-time Adjust</span>
+            <span class="mode-spec-chip">PID Auto</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- PRESET MODE -->
+      <div class="mode-card preset">
+        <div class="mode-card-head">
+          <div class="mode-card-icon">📌</div>
+          <div class="mode-card-meta">
+            <div class="mode-label">Advance Mode Required</div>
+            <div class="mode-name">Preset Mode</div>
+            <div class="mode-tagline">จำค่าไว้ 4 ชุด — กดปุ่มเดียว START</div>
+          </div>
+        </div>
+        <div class="mode-card-body">
+          <div class="mode-desc">บันทึกอุณหภูมิที่ใช้บ่อย 4 ชุด เลื่อน Encoder ไปยัง Preset ที่ต้องการแล้วกดได้เลย แก้ไขค่าได้ผ่าน Quick Edit โดยไม่ต้องเข้า Settings</div>
+          <ul class="mode-steps">
+            <li>เปิด Advance Mode ที่ Settings Page 1 ก่อน</li>
+            <li>หมุน Encoder เลือก <strong>Preset 1–4</strong> (แสดงชื่อและอุณหภูมิ)</li>
+            <li>กด <strong>ปุ่ม Start</strong> 1 ครั้ง — <strong>START ทันที</strong></li>
+            <li>ต้องการแก้ไขค่า: กดค้าง <strong>ปุ่ม Start</strong> ที่หน้า Preset เพื่อเข้า Quick Edit</li>
+            <li>ใน Quick Edit: หมุน Encoder ปรับค่า → กดบันทึก ค่าเก็บลง Flash ถาวร</li>
+            <li>กดปุ่ม <strong>Stop</strong> ขณะ Heater ทำงานเพื่อ <strong>หยุด</strong></li>
+          </ul>
+          <div class="mode-spec-row">
+            <span class="mode-spec-chip">4 Preset Slots</span>
+            <span class="mode-spec-chip">Quick Edit</span>
+            <span class="mode-spec-chip">Start ทันที</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- AUTO IR MODE -->
+      <div class="mode-card auto">
+        <div class="mode-card-head">
+          <div class="mode-card-icon">📡</div>
+          <div class="mode-card-meta">
+            <div class="mode-label">Advance Mode · IR Sensor</div>
+            <div class="mode-name">Auto IR Mode</div>
+            <div class="mode-tagline">วัดอุณหภูมิพื้นผิวจริง ไม่สัมผัส</div>
+          </div>
+        </div>
+        <div class="mode-card-body">
+          <div class="mode-desc">ระบบใช้ Sensor IR วัดอุณหภูมิพื้นผิววัสดุโดยตรง ควบคุม PID ต่อผลการวัดนั้น รองรับ Auto Cycle Detection — ตรวจวัตถุวาง/ยกออกอัตโนมัติ</div>
+          <ul class="mode-steps">
+            <li>ตั้งค่า <strong>IR Emissivity</strong> ให้ตรงกับวัสดุก่อน (Settings Page 1)</li>
+            <li>เปิด Advance Mode → กด <strong>ปุ่มเปลี่ยนโหมด</strong> จนแสดง <strong>Auto IR</strong></li>
+            <li>ตั้ง Target Temperature (อุณหภูมิพื้นผิวที่ต้องการ)</li>
+            <li>กด <strong>ปุ่ม Start</strong> 1 ครั้ง — ระบบ PID ควบคุมตาม IR Sensor</li>
+            <li>วางวัตถุบนหัวทำความร้อน — ระบบตรวจจับและเริ่ม Cycle อัตโนมัติ</li>
+            <li>ยกวัตถุออก — ระบบเข้า <strong>WAIT</strong> รอวัตถุใหม่ ไม่ต้องกดซ้ำ</li>
+          </ul>
+          <div class="mode-spec-row">
+            <span class="mode-spec-chip">IR Non-contact</span>
+            <span class="mode-spec-chip">Auto Cycle</span>
+            <span class="mode-spec-chip">Emissivity Adj.</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- end mode-grid -->
+
+    <div class="box info">
+      <div class="box-label">Auto Sleep — ฟีเจอร์ประหยัดพลังงาน</div>
+      <p>ตั้งค่า Auto Sleep ได้ที่ <b>Settings Page 2</b> — หน้าจอดับอัตโนมัติเมื่อไม่มีการใช้งานตามเวลาที่กำหนด
+      (15 / 30 / 60 นาที หรือ Always On) หมุน Encoder หรือกดปุ่มเพื่อ Wake Up กลับสู่โหมดที่ทำงานอยู่</p>
+    </div>
+  </div>
+
+  <!-- ═══ 4. TASKBAR ═══ -->
+  <div class="section" id="s4">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">แถบสถานะ Taskbar <small>STATUS BAR ICONS</small></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📊</span> ไอคอนบนแถบด้านบน (แสดงเมื่อมีเงื่อนไข)</div>
+      <div class="icon-legend">
+        <div class="icon-item">
+          <div class="icon-sym">MUTE</div>
+          <div class="icon-desc">เสียงปิดอยู่<br><small style="color:var(--text3)">Sound Volume = 0%</small></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-sym cyan">☽ 15</div>
+          <div class="icon-desc">Auto Sleep เปิดอยู่<br><small style="color:var(--text3)">แสดงจำนวนนาที 15/30/60</small></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-sym">▶</div>
+          <div class="icon-desc">Auto Start เปิดอยู่<br><small style="color:var(--text3)">บูตแล้วเริ่มทำงานทันที</small></div>
+        </div>
+        <div class="icon-item">
+          <div class="icon-sym amber">⚠</div>
+          <div class="icon-desc">มีข้อผิดพลาด<br><small style="color:var(--text3)">กะพริบ เมื่อมี Fault</small></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🌡</span> Header อุณหภูมิ Heater (ทุกโหมด)</div>
+      <p>มุมบนขวาของทุกหน้าจอหลักแสดง <strong>อุณหภูมิ Heater (TC Sensor)</strong> แบบ Real-time
+      ช่วยตรวจสอบสถานะความร้อนของหัวทำความร้อนโดยตรงโดยไม่ต้องสลับหน้าจอ</p>
+    </div>
+  </div>
+
+  <!-- ═══ 5. SETTINGS ═══ -->
+  <div class="section" id="s5">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">การตั้งค่า <small>SETTINGS</small></div>
+    </div>
+
+    <div class="box tip" style="margin-bottom:20px;">
+      <div class="box-label">วิธีเข้า Settings</div>
+      <p>กด <b>ปุ่ม Settings</b> จากหน้าจอหลักใดก็ได้ → หมุน Encoder เพื่อเลือกรายการ → กด Encoder เพื่อเข้า
+      <br>กดค้างปุ่ม Settings เพื่อออกจากเมนูโดยไม่บันทึก</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">⚙️</span> Settings Page 1 — การตั้งค่าระบบหลัก</div>
+      <table class="settings-table">
+        <thead><tr><th>รายการ</th><th>คำอธิบาย</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Advance Mode</td>
+            <td><span class="tag">OFF</span> = Basic Mode เท่านั้น (LOW/MED/HIGH) &nbsp;|&nbsp;
+                <span class="tag amber">ON</span> = เปิด Manual, Preset, Auto IR ทั้งหมด</td>
+          </tr>
+          <tr>
+            <td>Max Temp Lock</td>
+            <td>ล็อกอุณหภูมิสูงสุดที่อนุญาต ระบบจะ Cutoff Heater ทันทีหากอุณหภูมิเกินค่านี้ — ป้องกันความเสียหาย</td>
+          </tr>
+          <tr>
+            <td>IR Emissivity</td>
+            <td>ค่าการแผ่รังสีความร้อนของพื้นผิว (0.01–1.00) <strong>สำคัญมากสำหรับ Auto IR Mode</strong>
+            ค่าผิดพลาดทำให้ Sensor อ่านค่าคลาดเคลื่อน ปรับทีละ 0.01</td>
+          </tr>
+          <tr>
+            <td>Thermal Tune</td>
+            <td>ระบบ <strong>PID Auto-Tune</strong> อัตโนมัติ — วัดพฤติกรรมความร้อนของอุปกรณ์จริงแล้วคำนวณค่า Kp/Ki/Kd ที่เหมาะสม
+            ดูรายละเอียดใน <a href="#s6" style="color:var(--green)">หัวข้อ 6</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔔</span> Settings Page 2 — การแจ้งเตือนและการแสดงผล</div>
+      <table class="settings-table">
+        <thead><tr><th>รายการ</th><th>คำอธิบาย</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Auto Sleep</td>
+            <td>ตั้งเวลาดับหน้าจออัตโนมัติเมื่อไม่มีการใช้งาน:
+            <span class="tag">15 min</span> <span class="tag">30 min</span> <span class="tag">60 min</span> หรือ <span class="tag amber">Always On</span></td>
+          </tr>
+          <tr>
+            <td>Sound Volume</td>
+            <td>ระดับเสียง Beep สำหรับ READY / Alarm / Notification ปรับได้ <strong>0–100%</strong>
+            ค่า 0% = ปิดเสียง (แสดง <span class="tag">MUTE</span> บน Taskbar)</td>
+          </tr>
+          <tr>
+            <td>Temp Unit</td>
+            <td>เลือกหน่วย <span class="tag">°C</span> หรือ <span class="tag amber">°F</span>
+            เมื่อใช้ °F ค่าที่แสดงจะเป็น <strong>เลขคู่เสมอ</strong> (snap to even °F)</td>
+          </tr>
+          <tr>
+            <td>Brightness</td>
+            <td>ความสว่างหน้าจอ <strong>10–100%</strong> (ขั้นต่ำ 10% — ป้องกันจอมืดสนิท)
+            เห็นการเปลี่ยนแปลงทันทีระหว่างปรับ ก่อนกด Save</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🛠</span> Settings Page 3 — ระบบและข้อมูล</div>
+      <table class="settings-table">
+        <thead><tr><th>รายการ</th><th>คำอธิบาย</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>Factory Reset</td>
+            <td>รีเซ็ตค่าทั้งหมดกลับเป็นค่าจากโรงงาน — ต้องยืนยัน 2 ครั้ง ค่า PID, Emissivity, Max Temp Lock และการตั้งค่าทั้งหมดจะถูกลบ</td>
+          </tr>
+          <tr>
+            <td>About</td>
+            <td>แสดงเวอร์ชัน Firmware, ข้อมูลฮาร์ดแวร์ และข้อมูลผู้ผลิต</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══ 6. THERMAL TUNE ═══ -->
+  <div class="section" id="s6">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">Thermal Tune <small>PID AUTO-TUNE</small></div>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">🔬</span> Thermal Tune คืออะไร</div>
+      <p>ระบบ Auto-Tune แบบ <strong>Ziegler–Nichols Relay Method</strong> — อุปกรณ์ทำการทดสอบพฤติกรรมความร้อนของตัวเองโดยอัตโนมัติ
+      แล้วคำนวณค่า <strong>Kp / Ki / Kd</strong> ที่เหมาะสมที่สุดสำหรับอุปกรณ์นั้นโดยเฉพาะ</p>
+      <p>แนะนำให้ Tune เมื่อ: เปลี่ยนหัวทำความร้อน, ใช้งานครั้งแรก, หรือประสิทธิภาพการให้ความร้อนเปลี่ยนไป</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title"><span class="icon">📋</span> ขั้นตอนการทำ Thermal Tune</div>
+      <div class="tune-steps">
+        <div class="tune-step">
+          <div class="tune-step-num">1</div>
+          <div class="tune-step-body">
+            <strong>เตรียม — ตั้ง Max Temp Lock ก่อน</strong>
+            ตั้ง Max Temp Lock ให้สูงกว่า Target ที่จะ Tune อย่างน้อย 30–50°F เพื่อให้ระบบมีพื้นที่ทดสอบ
+          </div>
+        </div>
+        <div class="tune-step">
+          <div class="tune-step-num">2</div>
+          <div class="tune-step-body">
+            <strong>เข้า Thermal Tune</strong>
+            กด <strong>ปุ่ม Settings</strong> → Settings Page 1 → Thermal Tune → หมุน Encoder เลือก Tune Target → กด <strong>ปุ่ม Start</strong> เพื่อยืนยัน START
+          </div>
+        </div>
+        <div class="tune-step">
+          <div class="tune-step-num">3</div>
+          <div class="tune-step-body">
+            <strong>รอระบบทดสอบ</strong>
+            ระบบจะ เปิด-ปิด Heater สลับกัน 4 รอบ วัดความถี่การแกว่งของอุณหภูมิ
+            ใช้เวลา 3–15 นาทีขึ้นอยู่กับมวลความร้อนของอุปกรณ์
+            <strong style="color:var(--amber2);">ห้ามแตะอุปกรณ์ระหว่างนี้</strong>
+          </div>
+        </div>
+        <div class="tune-step">
+          <div class="tune-step-num">4</div>
+          <div class="tune-step-body">
+            <strong>ดูผลลัพธ์และตัดสินใจ</strong>
+            หน้าจอแสดงค่า Kp / Ki / Kd ใหม่ — กด <span class="tag">ACCEPT</span> เพื่อใช้งาน
+            หรือ <span class="tag amber">REJECT</span> เพื่อคงค่าเดิม
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="box warn">
+      <div class="box-label">⚠️ กรณีที่ Tune ล้มเหลว</div>
+      <p>ถ้า Tune แสดงผล <b>Aborted</b> อาจเกิดจาก: Max Temp Lock ใกล้กับ Target มากเกินไป (headroom น้อย),
+      Heater ร้อนขึ้นช้าผิดปกติ (อุณหภูมิไม่ขึ้นใน 60 วินาที), หรือสัญญาณ Sensor มี Noise สูง
+      ตรวจสอบการต่อสาย Heater และ Sensor ก่อนลองใหม่</p>
+    </div>
+  </div>
+
+  <!-- ═══ 7. USAGE GUIDELINES ═══ -->
+  <div class="section" id="s7">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">แนวทางการใช้งาน <small>USAGE GUIDELINES</small></div>
+    </div>
+
+    <div class="box tip" style="margin-bottom:20px;">
+      <div class="box-label">ทำไมต้องตั้งค่า IR Emissivity</div>
+      <p>วัสดุแต่ละชนิดปล่อยรังสีความร้อนไม่เท่ากัน ค่า Emissivity ที่ผิดทำให้ Sensor IR อ่านต่ำหรือสูงกว่าความเป็นจริง
+      ใน <b>Auto IR Mode</b> การตั้งค่านี้ให้ถูกต้องมีความสำคัญสูงสุด</p>
+    </div>
+
+    <div class="usage-grid">
+      <div class="usage-card">
+        <div class="usage-card-name">🔥 One Hit Wonder Original<br><span style="font-size:12px;color:var(--text3);font-weight:400;">หัวอบ Quartz / Ceramic</span></div>
+        <div class="usage-row"><span class="usage-key">IR Emissivity</span><span class="usage-val">0.28</span></div>
+        <div class="usage-row"><span class="usage-key">โหมดแนะนำ</span><span class="usage-val white">AUTO IR</span></div>
+        <div class="usage-row"><span class="usage-key">หมายเหตุ</span><span style="font-size:12px;color:var(--text3);">ใช้ค่านี้กับ OHW Original เท่านั้น</span></div>
+      </div>
+
+      <div class="usage-card">
+        <div class="usage-card-name">💎 Quartz Banger<br><span style="font-size:12px;color:var(--text3);font-weight:400;">Banger แบบ Quartz ใส</span></div>
+        <div class="usage-row"><span class="usage-key">IR Emissivity</span><span class="usage-val">0.12</span></div>
+        <div class="usage-row"><span class="usage-key">โหมดแนะนำ</span><span class="usage-val white">AUTO IR</span></div>
+        <div class="usage-row"><span class="usage-key">หมายเหตุ</span><span style="font-size:12px;color:var(--text3);">Quartz ใสมี Emissivity ต่ำมาก</span></div>
+      </div>
+
+      <div class="usage-card">
+        <div class="usage-card-name">🌿 Cannabis Hardware B0<br><span style="font-size:12px;color:var(--text3);font-weight:400;">แบบมีสาย (Wired)</span></div>
+        <div class="usage-row"><span class="usage-key">อุณหภูมิเป้าหมาย</span><span class="usage-val amber">500 °F</span></div>
+        <div class="usage-row"><span class="usage-key">เทียบเท่า Celsius</span><span class="usage-val">260 °C</span></div>
+        <div class="usage-row"><span class="usage-key">โหมดแนะนำ</span><span class="usage-val white">MANUAL / PRESET</span></div>
+      </div>
+    </div>
+
+    <div class="box warn" style="margin-top:20px;">
+      <div class="box-label">⚠️ ข้อควรระวัง</div>
+      <p>ค่า Emissivity ที่แนะนำทดสอบกับอุปกรณ์ข้างต้นโดยเฉพาะ อุปกรณ์ต่างรุ่น / สีต่างกัน / มีสิ่งสกปรกหรือการเคลือบผิว
+      อาจให้ค่าที่แตกต่างกัน <b>ควรทดสอบและปรับเทียบเพิ่มเติม</b>ตามสภาพอุปกรณ์จริงเสมอ</p>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <div class="card-title"><span class="icon">🔧</span> วิธีตั้งค่า IR Emissivity</div>
+      <p><strong>1.</strong> กด <strong>ปุ่ม Settings</strong> → Settings Page 1 → <span class="tag">IR Emissivity</span></p>
+      <p><strong>2.</strong> หมุน Encoder เพื่อปรับค่า (ก้าวละ 0.01)</p>
+      <p><strong>3.</strong> กด Encoder (ยืนยัน) เพื่อบันทึก — ค่าจะถูกเก็บลง Flash คงอยู่แม้ปิดเครื่อง</p>
+    </div>
+  </div>
+
+  <!-- ═══ 8. SAFETY ═══ -->
+  <div class="section" id="s8">
+    <div class="section-header">
+      <div class="section-num">8</div>
+      <div class="section-title">สัญญาณเตือนและระบบความปลอดภัย <small>ALARMS &amp; SAFETY</small></div>
+    </div>
+
+    <table class="settings-table" style="border:1px solid var(--border); border-radius:var(--radius); overflow:hidden;">
+      <thead>
+        <tr><th>เหตุการณ์</th><th>สัญญาณ</th><th>การตอบสนองของระบบ</th></tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>อุณหภูมิเกิน Max Temp Lock</td>
+          <td><span class="tag amber">Beep ยาว</span> + Icon สีแดง</td>
+          <td>ตัด Heater ทันที — ต้องรีเซ็ตด้วยตนเอง</td>
+        </tr>
+        <tr>
+          <td>READY — อุณหภูมิถึง Target</td>
+          <td><span class="tag">Beep สั้น</span> + ไฟสีเขียว</td>
+          <td>แจ้งเตือนพร้อมใช้งาน ระบบยังทำงานต่อ</td>
+        </tr>
+        <tr>
+          <td>Thermal Tune ล้มเหลว</td>
+          <td><span class="tag amber">Beep</span> + หน้าจอ Aborted</td>
+          <td>หยุด Tune อัตโนมัติ ค่า PID เดิมยังคงอยู่</td>
+        </tr>
+        <tr>
+          <td>TC Sensor ขาด / ผิดปกติ</td>
+          <td><span class="tag red">Fault Icon</span></td>
+          <td>แสดง Error บนหน้าจอ ตัด Heater เพื่อความปลอดภัย</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="box tip" style="margin-top:16px;">
+      <div class="box-label">ℹ️ ระบบ Heater Cutoff</div>
+      <p>เมื่อเกิด Cutoff อุปกรณ์จะ <b>ไม่ Sleep และไม่ปิดหน้าจอ</b> แสดงสถานะ Cutoff ต่อเนื่องพร้อม Beep
+      เพื่อแจ้งเตือน จนกว่าจะมีการแก้ไขและรีเซ็ต</p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer">
+    <span>Smart Thermal Control &nbsp;·&nbsp; <span class="brand">Vapewood</span> &nbsp;·&nbsp; Patent Pending</span>
+    <span>Firmware V1.0.60 &nbsp;·&nbsp; 2026-04-30</span>
+  </div>
+
+</div>
+</body>
+</html>
